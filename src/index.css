@@ -1,0 +1,106 @@
+/* Remover margens padrão e garantir o fundo em tela cheia */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #000; /* fallback caso o gif não carregue */
+  overflow-x: hidden; /* evita barras laterais */
+}
+
+:root{
+  --bg:#0f1720;
+  --card:#0b1220;
+  --text:#e6eef8;
+  --muted:#a7b5c9;
+  --accent:#6ee7b7;
+  --danger:#ff7b7b;
+}
+
+*{box-sizing:border-box}
+body,html,#root{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background: linear-gradient(180deg, #071023 0%, #0b1220 100%);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+.app{
+  width:100%;
+  max-width:720px;
+  background:var(--card);
+  border-radius:12px;
+  padding:28px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+header h1{margin:0;font-size:1.9rem}
+.subtitle{margin:6px 0 18px;color:var(--muted)}
+
+.add-form{display:flex;gap:10px;margin-bottom:18px}
+.add-form input{
+  flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);
+  background:rgba(255,255,255,0.02);color:var(--text);
+}
+.btn{
+  padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#021218;
+  cursor:pointer;font-weight:600;
+}
+.btn.small{padding:6px 8px;font-size:0.85rem}
+.btn.danger{background:var(--danger);color:white}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+
+.empty{color:var(--muted);padding:20px 0;text-align:center}
+
+.task-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.task-item{
+  display:flex;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.task-item.done .task-text{ text-decoration:line-through; opacity:0.6 }
+
+.checkbox-label{display:flex;align-items:center;margin-right:12px}
+.checkbox-label input{display:none}
+.check-custom{width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,255,255,0.06);display:inline-block;margin-right:8px}
+.checkbox-label input:checked + .check-custom{background:var(--accent);border-color:transparent}
+
+.task-content{display:flex;align-items:center;justify-content:space-between;width:100%}
+.task-text{flex:1}
+.task-actions{display:flex;gap:8px}
+
+.task-edit{display:flex;gap:8px;align-items:center;width:100%}
+.task-edit input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:var(--text)}
+
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted)}
+footer{margin-top:18px;text-align:center;color:var(--muted)}
+.filters {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.btn.active {
+  background: #34d399;
+  color: #021218;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  overflow-x: hidden; /* evita barra lateral */
+}

@@ -1,0 +1,241 @@
+/* ===============================
+   BASE
+================================== */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* ===============================
+   CARD PADRÃO
+================================== */
+.card {
+  padding: 2em;
+  background-color: rgba(0, 0, 0, 0.75); /* 👈 mais escuro */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  max-width: 500px;
+  width: 100%;
+  margin: 20px auto;
+  z-index: 1;
+  position: relative;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* ===============================
+   PRIORIDADES
+================================== */
+.priority {
+  font-size: 0.8rem;
+  margin-right: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.priority.baixa {
+  background: #1e3a8a;
+  color: #cbd5e1;
+}
+
+.priority.média {
+  background: #2563eb;
+  color: white;
+}
+
+.priority.alta {
+  background: #dc2626;
+  color: white;
+}
+
+/* ===============================
+   TEMAS (GERAL)
+================================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background 0.3s ease;
+}
+
+.app.dark {
+  background-color: #121212;
+  color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.app.light {
+  background-color: #f5f5f5;
+  color: #121212;
+  transition: all 0.3s ease;
+}
+
+/* ===============================
+   CABEÇALHO
+================================== */
+header .btn.small {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ===============================
+   SOBREPOSIÇÃO DO GIF
+================================== */
+.app::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("./assets/gif-prog.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.4); /* escurece o GIF */
+  z-index: -1;
+}
+
+/* ===============================
+   INPUTS
+================================== */
+input[type="text"] {
+  color: #ffffff;
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px 0;
+}
+
+input[type="text"]::placeholder {
+  color: #aaaaaa;
+  opacity: 1;
+}
+
+/* Tema claro para inputs */
+.app.light input[type="text"] {
+  background-color: #ffffff;
+  color: #121212;
+}
+
+.app.light input[type="text"]::placeholder {
+  color: #666666;
+}
+
+/* ===============================
+   CARD PRINCIPAL (TO-DO)
+================================== */
+.todo-card {
+  background: rgba(0, 0, 0, 0.75); /* escurece o fundo */
+  backdrop-filter: blur(8px); /* desfoca o GIF atrás */
+  border-radius: 16px;
+  padding: 2rem;
+  width: 400px;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.todo-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(0, 255, 200, 0.4);
+}
+
+/* ===============================
+   BOTÕES E INPUT PRINCIPAL
+================================== */
+.input-task {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1rem;
+}
+
+.add-btn {
+  background-color: #22d3a6;
+  color: #000;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #4ade80;
+}
+.app-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* camada escura */
+  z-index: 0;
+  backdrop-filter: blur(2px); /* opcional: deixa o fundo mais suave */
+}
+
+.todo-card {
+  position: relative;
+  z-index: 1; /* garante que o card fique acima da camada escura */
+}
