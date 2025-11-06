@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import AddTask from "./components/AddTask";
 import TaskList from "./components/TaskList";
-import bg from "./assets/gif-prog.gif"; // ✅ import correto
+import bg from "./assets/icons/gif-prog.gif"; // ✅ import correto
 
 function App() {
   // --- Estados principais ---

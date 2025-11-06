@@ -1,0 +1,42 @@
+import React from 'react';
+import './Tecnologias.css';
+
+// Tente usar importações dinâmicas se as importações estáticas não funcionarem
+const reactIcon = new URL('../assets/icons/react.png', import.meta.url).href;
+const nodeIcon = new URL('../assets/icons/nodejs.png', import.meta.url).href;
+const typeScriptIcon = new URL('../assets/icons/typescript.png', import.meta.url).href;
+const javaScriptIcon = new URL('../assets/icons/javascript.png', import.meta.url).href;
+const htmlIcon = new URL('../assets/icons/html.png', import.meta.url).href;
+const cssIcon = new URL('../assets/icons/css.png', import.meta.url).href;
+const postgresqlIcon = new URL('../assets/icons/PostgreSQL.png', import.meta.url).href;
+const expoIcon = new URL('../assets/icons/Expo.png', import.meta.url).href;
+
+const Tecnologias = () => {
+  const tecnologias = [
+    { nome: 'React', icone: reactIcon },
+    { nome: 'React Native', icone: reactIcon },
+    { nome: 'Node.js', icone: nodeIcon },
+    { nome: 'TypeScript', icone: typeScriptIcon },
+    { nome: 'JavaScript', icone: javaScriptIcon },
+    { nome: 'HTML', icone: htmlIcon },
+    { nome: 'CSS', icone: cssIcon },
+    { nome: 'PostgreSQL', icone: postgresqlIcon },
+    { nome: 'Expo', icone: expoIcon }
+  ];
+
+  return (
+    <section className="tecnologias-container">
+      <h2>Tecnologias</h2>
+      <div className="tecnologias-grid">
+        {tecnologias.map((tech, index) => (
+          <div key={index} className="tecnologia-item">
+            <img src={tech.icone} alt={`${tech.nome} icon`} className="tecnologia-icone" />
+            <p className="tecnologia-nome">{tech.nome}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Tecnologias;
